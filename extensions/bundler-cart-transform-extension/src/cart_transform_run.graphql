@@ -1,0 +1,26 @@
+query Input {
+  cart {
+    lines {
+      id
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          is_custom_bundle: metafield(
+            namespace: "custom"
+            key: "custom_bundle_product"
+          ) {
+            jsonValue
+          }
+          component_reference: metafield(
+            namespace: "custom"
+            key: "bundle_component_reference"
+          ) {
+            jsonValue
+          }
+        }
+      }
+    }
+  }
+}

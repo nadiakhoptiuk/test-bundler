@@ -1,0 +1,23 @@
+{
+  "name": "test-bundler",
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "scripts": {
+    "shopify": "shopify",
+    "build": "shopify app build",
+    "dev": "shopify app dev --config dev --tunnel-url https://tunnel5005.nadiia-khoptiuk.work:5005",
+    "info": "shopify app info",
+    "generate": "shopify app generate",
+    "deploy": "shopify app deploy",
+    "deploy:dev": "shopify app deploy --config dev"
+  },
+  "dependencies": {},
+  "trustedDependencies": [
+    "@shopify/plugin-cloudflare"
+  ],
+  "author": "User",
+  "private": true,
+  "workspaces": [
+    "extensions/*"
+  ]
+}
