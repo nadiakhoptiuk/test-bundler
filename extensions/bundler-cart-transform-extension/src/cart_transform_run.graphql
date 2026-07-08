@@ -1,8 +1,36 @@
 query Input {
+  shop{
+    localTime{
+      date
+    }
+    bundle_rule: metaobject(
+    handle: {
+      handle: "summer_bundle_1"
+      type: "app--393718562817--summer_bundle"
+    }) {
+      parentVariant: field(key: "parent_variant"){
+        jsonValue
+      }
+      bundlePrice: field(key: "bundle_price"){
+        jsonValue
+      }
+      group1: field(key: "group_1"){
+        jsonValue
+      }
+      group2: field(key: "group_2"){
+        jsonValue
+      }
+    }
+  }
   cart {
     lines {
       id
       quantity
+      cost {
+        amountPerQuantity {
+          amount
+        }
+      }
       merchandise {
         __typename
         ... on ProductVariant {

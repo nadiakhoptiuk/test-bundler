@@ -76,3 +76,63 @@ Open the URL generated in your console. Once you grant permission to the app, yo
 - [App extensions](https://shopify.dev/docs/apps/build/app-extensions)
 - [Extension only apps](https://shopify.dev/docs/apps/build/app-extensions/build-extension-only-app)
 - [Shopify CLI](https://shopify.dev/docs/apps/tools/cli)
+
+
+```shell
+query {
+  metaobjectDefinitions(first: 20) {
+    nodes {
+      id
+      type
+      name
+      fieldDefinitions{
+        key
+        name
+        type{
+          name
+        }
+      }
+    }
+  }
+}
+```
+
+
+```shell
+mutation {
+  metaobjectCreate(
+    metaobject: {
+      type: "$app:summer_bundle"
+      handle: "summer_bundle_1"
+      fields: [
+        {
+          key: "parent_variant"
+          value: "gid://shopify/ProductVariant/43377185259568"
+        }
+        {
+          key: "group_1"
+          value: "[\"gid://shopify/ProductVariant/43377185325104\",\"gid://shopify/ProductVariant/43377185390640\"]"
+        }
+        {
+          key: "group_2"
+          value: "[\"gid://shopify/ProductVariant/43377185521712\"]"
+        }
+        {
+          key: "name"
+          value: "summer_bundle_1"
+        }
+      ]
+    }
+  ) {
+    metaobject {
+      id
+      handle
+      type
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+```
